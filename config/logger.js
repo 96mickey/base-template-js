@@ -73,4 +73,7 @@ exports.middlewareLogger = expressWinston.logger({
   expressFormat: true,
   requestWhitelist: [...expressWinston.requestWhitelist, 'body'],
   responseWhitelist: [...expressWinston.responseWhitelist, 'body'],
+  dynamicMeta: (req, res) => ({
+    durationMs: res.responseTime,
+  }),
 });
