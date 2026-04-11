@@ -48,6 +48,8 @@ exports.logger = winston.createLogger({
 });
 
 exports.middlewareLogger = expressWinston.logger({
+  // Map HTTP status to log level so 4xx/5xx are not logged as info
+  statusLevels: true,
   transports: [
     // Console logging for development and debugging
     new winston.transports.Console({
